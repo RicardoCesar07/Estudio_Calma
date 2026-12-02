@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos — Estúdio Calma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="680b3c6f731920e2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#192825',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2F3E3B',
+        'on-primary-container': '#E3F4F0',
+        'secondary': '#8D4E2E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCC',
+        'on-secondary-container': '#542205',
+        'tertiary': '#32211C',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#F9F9F8',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F4F3',
+        'surface-container': '#EEEEED',
+        'surface-container-high': '#E8E8E7',
+        'on-surface': '#1A1C1C',
+        'on-surface-variant': '#424846',
+        'outline': '#737876',
+        'outline-variant': '#C2C8C5',
+        'inverse-surface': '#2F3130',
+        'inverse-on-surface': '#F1F1F0',
+        'success': '#23533A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D8EFE1',
+        'on-success-container': '#133523',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Public+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho compartilhado (idêntico ao de Início, alterando apenas o item ativo) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../inicio/Inicio.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-gutter-xs py-1">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">self_improvement</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Estúdio Calma</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-sm">
+          <a href="../inicio/Inicio.html" class="px-gutter-md py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">Início</a>
+
+          <!-- COMPONENT: dropdown-menu-standard -->
+          <div data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative inline-block">
+            <button id="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nav-dropdown-menu" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Como funciona</span>
+              <span id="nav-dropdown-chevron" class="material-symbols-outlined text-[18px] transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <ul role="menu" id="nav-dropdown-menu" hidden class="absolute left-0 mt-gutter-xs w-72 rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-xs flex flex-col gap-gutter-xs z-50">
+              <li role="menuitem">
+                <a href="../inicio/Inicio.html#primeira-visita" class="flex items-start gap-gutter-sm px-gutter-md py-2 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">door_open</span>
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Primeira visita guiada</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Conheça o espaço sem compromisso</span>
+                  </span>
+                </a>
+              </li>
+              <li role="menuitem">
+                <a href="../inicio/Inicio.html#primeiros-30-dias" class="flex items-start gap-gutter-sm px-gutter-md py-2 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">timeline</span>
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Metodologia de adaptação</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Passo a passo dos primeiros 30 dias</span>
+                  </span>
+                </a>
+              </li>
+              <li role="separator" class="my-gutter-xs border-t border-outline-variant"></li>
+              <li role="menuitem">
+                <a href="../inicio/Inicio.html#treinadores" class="flex items-start gap-gutter-sm px-gutter-md py-2 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">diversity_3</span>
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Equipe de treinadores</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Especialistas em iniciantes</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <a href="../planos/Planos.html" aria-current="page" class="px-gutter-md py-2 rounded bg-surface-container text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">Planos</a>
+
+          <a href="#duvidas" class="px-gutter-md py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">Dúvidas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../inicio/Inicio.html#primeira-visita" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Agendar conversa</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-lg py-gutter-md">
+        <nav aria-label="Menu mobile" class="flex flex-col gap-gutter-xs">
+          <a href="../inicio/Inicio.html" class="px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Início</a>
+          <a href="../inicio/Inicio.html#primeiros-30-dias" class="px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Como funciona</a>
+          <a href="../planos/Planos.html" aria-current="page" class="px-gutter-md py-2.5 rounded bg-surface-container text-on-surface font-label text-label-lg">Planos</a>
+          <a href="#duvidas" class="px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">Dúvidas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Cabeçalho da página de Planos + Breadcrumb + Seletor de periodicidade -->
+      <section class="bg-surface pt-gutter-xl pb-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+
+          <!-- Breadcrumb -->
+          <nav aria-label="Caminho de navegação" class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+            <a href="../inicio/Inicio.html" class="hover:text-on-surface">Início</a>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            <span class="text-on-surface font-label text-label-md">Planos</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Planos transparentes, sem fidelidade surpresa
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Todos os planos incluem avaliação inicial gentil, treinador dedicado durante toda a sessão e liberdade para pausar quando precisar.
+              </p>
+            </div>
+
+            <!-- Controle de periodicidade (Tabs / Segmentado) -->
+            <div class="flex flex-col items-start lg:items-end gap-gutter-xs">
+              <div role="tablist" aria-label="Periodicidade de pagamento" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-lg bg-surface-container border border-outline-variant">
+                <button type="button" role="tab" id="billing-monthly" aria-selected="true" class="billing-tab px-gutter-md py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change">Mensal</button>
+                <button type="button" role="tab" id="billing-quarterly" aria-selected="false" class="billing-tab px-gutter-md py-2 rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Trimestral (-15%)</button>
+              </div>
+              <span id="billing-note" class="font-body text-body-sm text-on-surface-variant">
+                Cobrança mensal sem multa de cancelamento
+              </span>
+            </div>
+          </div>
+
+          <!-- Feedback visual ao selecionar um plano -->
+          <div id="plan-feedback-banner" role="status" hidden class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded-lg bg-success-container text-on-success-container border border-success/20">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+              <span id="plan-feedback-text" class="font-body text-body-md"></span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../inicio/Inicio.html#primeira-visita" class="px-gutter-md py-2 rounded bg-success text-on-success font-label text-label-md hover:opacity-90 transition-opacity">Confirmar conversa inicial</a>
+              <button id="plan-feedback-close" type="button" aria-label="Fechar confirmação" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-success/10 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grade de 3 Planos -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Plano 1: Adaptação -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plan-name="Plano Adaptação" class="plan-card h-full p-gutter-lg lg:p-gutter-xl rounded-lg bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">2x por semana</span>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Plano Adaptação</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Para quem está começando do zero e quer criar o hábito sem pressa.
+                  </p>
+                </header>
+
+                <div class="flex items-baseline gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <span class="font-mono text-headline-lg text-on-surface tabular-nums plan-price" data-monthly="R$ 340" data-quarterly="R$ 289">R$ 340</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/mês</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>8 sessões guiadas de 50 min por mês</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Conversa inicial e mapeamento de conforto</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Atendimento em dupla ou trio silencioso</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <button type="button" data-plan="Plano Adaptação" class="choose-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Escolher Adaptação</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plano 2: Constância (Recomendado para iniciantes) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plan-name="Plano Constância" class="plan-card h-full p-gutter-lg lg:p-gutter-xl rounded-lg bg-surface-container-lowest border-2 border-primary flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface-variant">3x por semana</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Mais escolhido</span>
+                  </div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Plano Constância</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Equilíbrio ideal para ganhar força, postura e confiança nos primeiros 90 dias.
+                  </p>
+                </header>
+
+                <div class="flex items-baseline gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <span class="font-mono text-headline-lg text-on-surface tabular-nums plan-price" data-monthly="R$ 520" data-quarterly="R$ 442">R$ 520</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/mês</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>12 sessões guiadas de 50 min por mês</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Treinador fixo acompanhando sua evolução</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Reavaliação mensal de bem-estar e mobilidade</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Remarcação flexível pelo WhatsApp</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <button type="button" data-plan="Plano Constância" class="choose-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Escolher Constância</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Plano 3: Individual 1-a-1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-plan-name="Plano Individual 1-a-1" class="plan-card h-full p-gutter-lg lg:p-gutter-xl rounded-lg bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Até 4x por semana</span>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Individual 1-a-1</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Sala reservada exclusivamente para você e seu treinador em cada sessão.
+                  </p>
+                </header>
+
+                <div class="flex items-baseline gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <span class="font-mono text-headline-lg text-on-surface tabular-nums plan-price" data-monthly="R$ 740" data-quarterly="R$ 629">R$ 740</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">/mês</span>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Atenção 100% exclusiva em sala privativa</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Plano adaptado para reabilitação ou ansiedade</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span>Prioridade total de horários na agenda</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <button type="button" data-plan="Plano Individual 1-a-1" class="choose-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Escolher Individual</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Aviso informativo de tranquilidade -->
+          <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-surface-container-low border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">info</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">
+              Não cobramos taxa de matrícula e você pode testar uma conversa inicial gratuita antes de decidir qualquer plano.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 2: Dúvidas frequentes (Acordeão interativo para divulgação progressiva) -->
+      <section id="duvidas" class="bg-surface-container-low py-section border-t border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-secondary">Dúvidas frequentes</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Perguntas comuns de quem está começando
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Clique em qualquer pergunta para abrir a resposta detalhada.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <!-- FAQ 1 -->
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="true" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="font-title text-title-md text-on-surface">Preciso já ter condicionamento físico para começar?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-icon transition-transform duration-state-change" style="transform: rotate(180deg);" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md">
+                <p class="font-body text-body-md text-on-surface-variant">
+                  De jeito nenhum. Mais de 70% dos nossos alunos chegaram sem nunca ter treinado antes. Começamos com movimentos simples e cargas confortáveis para o seu corpo se adaptar sem sustos.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="font-title text-title-md text-on-surface">O estúdio fica cheio nos horários de pico?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Não. Trabalhamos exclusivamente com horário agendado e limitamos o espaço a no máximo 3 alunos simultâneos. Você nunca espera por aparelho nem treina em sala lotada.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="font-title text-title-md text-on-surface">Posso pausar ou mudar de plano depois?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant faq-icon transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-gutter-lg pb-gutter-md" hidden>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Sim. Você pode migrar entre os planos Adaptação, Constância e Individual a qualquer mês, ou pausar por até 30 dias em caso de viagem ou imprevistos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé compartilhado -->
+    <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-on-surface">Estúdio Calma</span>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Treinamento personalizado sem pressa e sem julgamentos.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Horários e endereço</span>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums">
+            Seg a Sex: 06h30 às 21h00 · Sáb: 08h00 às 13h00
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Rua Harmonia, 412 — Vila Madalena, São Paulo
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs md:items-end">
+          <span class="font-label text-label-md text-on-surface">Navegação rápida</span>
+          <div class="flex items-center gap-gutter-md">
+            <a href="../inicio/Inicio.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Início</a>
+            <a href="../planos/Planos.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Planos</a>
+            <a href="#duvidas" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Dúvidas</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Menu dropdown no cabeçalho
+    const dropdownTrigger = document.getElementById('nav-dropdown-trigger');
+    const dropdownMenu = document.getElementById('nav-dropdown-menu');
+    const dropdownChevron = document.getElementById('nav-dropdown-chevron');
+
+    function setDropdown(open) {
+      dropdownTrigger.setAttribute('aria-expanded', String(open));
+      dropdownMenu.hidden = !open;
+      dropdownChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+      setDropdown(!isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && e.target !== dropdownTrigger) {
+        setDropdown(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setDropdown(false);
+    });
+
+    // Menu mobile
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileToggle.getAttribute('aria-expanded') === 'true';
+      mobileToggle.setAttribute('aria-expanded', String(!open));
+      mobileDrawer.hidden = open;
+    });
+
+    // Alternância Mensal / Trimestral com atualização de preços
+    const billingMonthly = document.getElementById('billing-monthly');
+    const billingQuarterly = document.getElementById('billing-quarterly');
+    const billingNote = document.getElementById('billing-note');
+    const planPrices = document.querySelectorAll('.plan-price');
+    let currentCycle = 'mensal';
+
+    function setBilling(cycle) {
+      currentCycle = cycle;
+      const isMonthly = cycle === 'mensal';
+
+      billingMonthly.setAttribute('aria-selected', String(isMonthly));
+      billingQuarterly.setAttribute('aria-selected', String(!isMonthly));
+
+      if (isMonthly) {
+        billingMonthly.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+        billingMonthly.classList.remove('text-on-surface-variant');
+        billingQuarterly.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+        billingQuarterly.classList.add('text-on-surface-variant');
+        billingNote.textContent = 'Cobrança mensal sem multa de cancelamento';
+      } else {
+        billingQuarterly.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+        billingQuarterly.classList.remove('text-on-surface-variant');
+        billingMonthly.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+        billingMonthly.classList.add('text-on-surface-variant');
+        billingNote.textContent = 'Economia de 15% aplicada em todos os planos';
+      }
+
+      planPrices.forEach((el) => {
+        el.textContent = isMonthly ? el.dataset.monthly : el.dataset.quarterly;
+      });
+    }
+
+    billingMonthly.addEventListener('click', () => setBilling('mensal'));
+    billingQuarterly.addEventListener('click', () => setBilling('trimestral'));
+
+    // Seleção de plano com feedback visual
+    const chooseBtns = document.querySelectorAll('.choose-plan-btn');
+    const planBanner = document.getElementById('plan-feedback-banner');
+    const planBannerText = document.getElementById('plan-feedback-text');
+    const planBannerClose = document.getElementById('plan-feedback-close');
+
+    chooseBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chooseBtns.forEach((b) => {
+          const name = b.dataset.plan.replace('Plano ', '');
+          b.querySelector('span').textContent = `Escolher ${name}`;
+        });
+        btn.querySelector('span').textContent = 'Plano selecionado ✓';
+        planBanner.hidden = false;
+        planBannerText.textContent = `Você selecionou o ${btn.dataset.plan} (ciclo ${currentCycle}). Próximo passo: agendar sua conversa inicial gratuita.`;
+      });
+    });
+
+    planBannerClose.addEventListener('click', () => {
+      planBanner.hidden = true;
+    });
+
+    // Acordeão de Dúvidas Frequentes
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
+    faqTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        const panel = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.faq-icon');
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        panel.hidden = expanded;
+        icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    });
+  </script>
+
+
+</body></html>

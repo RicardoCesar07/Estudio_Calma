@@ -1,0 +1,6 @@
+{
+  "name": "Estúdio Calma",
+  "description": "Treinamento personalizado sem pressa e sem julgamentos na Vila Madalena, São Paulo. Conheça os planos transparentes, metodologia de adaptação e agende sua primeira conversa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
